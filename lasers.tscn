@@ -1,0 +1,207 @@
+[gd_scene load_steps=20 format=3 uid="uid://cdikgytnh00ej"]
+
+[ext_resource type="Script" path="res://printTree.gd" id="1_7ncu3"]
+[ext_resource type="Shader" path="res://solid_color.gdshader" id="1_tso06"]
+[ext_resource type="PackedScene" uid="uid://2f7sny6bbcu0" path="res://Player.tscn" id="2_samao"]
+[ext_resource type="Script" path="res://rotatePlatform.cs" id="3_ftjpp"]
+[ext_resource type="Script" path="res://ShootLaser.cs" id="3_kum46"]
+[ext_resource type="Texture2D" uid="uid://c8aq2giu412uj" path="res://Textures/Blank White.png" id="4_oxqg6"]
+[ext_resource type="Script" path="res://WorldData.cs" id="6_p8gbk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5i70v"]
+shader = ExtResource("1_tso06")
+shader_parameter/color = Vector4(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8l4d6"]
+shader = ExtResource("1_tso06")
+shader_parameter/color = Vector4(0.5, 0.7, 1, 0.6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bvfa6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0ggv5"]
+size = Vector2(10, 255)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ge5kc"]
+size = Vector2(2, 221)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1f2ge"]
+size = Vector2(50, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0esyh"]
+size = Vector2(4, 89)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3vv4m"]
+shader = ExtResource("1_tso06")
+shader_parameter/color = Vector4(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jobmp"]
+shader = ExtResource("1_tso06")
+shader_parameter/color = Vector4(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2swcd"]
+shader = ExtResource("1_tso06")
+shader_parameter/color = Vector4(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ekw6k"]
+shader = ExtResource("1_tso06")
+shader_parameter/color = Vector4(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wr0cq"]
+shader = ExtResource("1_tso06")
+shader_parameter/color = Vector4(1, 1, 1, 1)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_7ncu3")
+
+[node name="World data" type="Node2D" parent="." node_paths=PackedStringArray("colliders", "sprites")]
+script = ExtResource("6_p8gbk")
+colliders = [NodePath("../StaticBody2D/CollisionShape2D"), NodePath("../StaticBody2D/CollisionShape2D2"), NodePath("../StaticBody2D/CollisionShape2D3")]
+sprites = [NodePath("../colored wall sprite")]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_5i70v")
+position = Vector2(100, 59.4)
+scale = Vector2(0.006, 0.28)
+texture = ExtResource("4_oxqg6")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_5i70v")
+position = Vector2(154.2, 22.96)
+rotation = 1.5708
+scale = Vector2(0.006, 0.28)
+texture = ExtResource("4_oxqg6")
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_5i70v")
+position = Vector2(277.96, 172.2)
+scale = Vector2(0.006, 0.28)
+texture = ExtResource("4_oxqg6")
+script = ExtResource("3_ftjpp")
+rotate = false
+
+[node name="Ground" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_5i70v")
+position = Vector2(277.907, 289)
+rotation = 1.5708
+scale = Vector2(0.006, 3.08257)
+texture = ExtResource("4_oxqg6")
+
+[node name="Wall" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_5i70v")
+position = Vector2(554, 179)
+scale = Vector2(0.006, 1.225)
+texture = ExtResource("4_oxqg6")
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_5i70v")
+position = Vector2(396, 247)
+rotation = 1.5708
+scale = Vector2(0.006, 0.28)
+texture = ExtResource("4_oxqg6")
+region_filter_clip_enabled = true
+
+[node name="Glass" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_8l4d6")
+position = Vector2(277.9, 242.5)
+scale = Vector2(0.013125, 0.494444)
+texture = ExtResource("4_oxqg6")
+
+[node name="colored wall sprite" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 0.223529, 1)
+texture_repeat = 2
+position = Vector2(183.25, 231.5)
+scale = Vector2(0.005, 0.627778)
+texture = ExtResource("4_oxqg6")
+
+[node name="Colored wall" type="StaticBody2D" parent="."]
+position = Vector2(183.245, 232)
+scale = Vector2(0.075, 5.635)
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Colored wall"]
+shape = SubResource("RectangleShape2D_bvfa6")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(100, 59.4)
+scale = Vector2(0.2, 0.2)
+shape = SubResource("RectangleShape2D_0ggv5")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(154.5, 22.96)
+rotation = 1.5708
+scale = Vector2(0.2, 0.2)
+shape = SubResource("RectangleShape2D_0ggv5")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(277.96, 172.2)
+scale = Vector2(0.2, 0.2)
+shape = SubResource("RectangleShape2D_0ggv5")
+
+[node name="Ground Collision" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(277.605, 289)
+rotation = 1.5708
+scale = Vector2(0.2, 2.18)
+shape = SubResource("RectangleShape2D_0ggv5")
+
+[node name="Wall Collision" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(554, 179.5)
+shape = SubResource("RectangleShape2D_ge5kc")
+
+[node name="Platform Collision" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(396, 247)
+shape = SubResource("RectangleShape2D_1f2ge")
+one_way_collision = true
+
+[node name="Glass static body 2d" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Glass static body 2d"]
+position = Vector2(278, 242.5)
+shape = SubResource("RectangleShape2D_0esyh")
+
+[node name="PlayerCharacter" parent="." instance=ExtResource("2_samao")]
+
+[node name="Line2D" type="Line2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_3vv4m")
+width = 1.0
+script = ExtResource("3_kum46")
+reflectionPoint = Vector2(100, 70)
+reflectionDirection = Vector2(0, 1)
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="RayCastLine2D" type="Line2D" parent="."]
+material = SubResource("ShaderMaterial_3vv4m")
+width = 1.0
+
+[node name="LineSegment1" type="Line2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_3vv4m")
+width = 1.0
+
+[node name="LineSegment2" type="Line2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_jobmp")
+width = 1.0
+
+[node name="LineSegment3" type="Line2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_2swcd")
+width = 1.0
+
+[node name="LineSegment4" type="Line2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_ekw6k")
+width = 1.0
+
+[node name="LineSegment5" type="Line2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_wr0cq")
+width = 1.0

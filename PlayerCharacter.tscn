@@ -1,0 +1,88 @@
+[gd_scene load_steps=13 format=3 uid="uid://nvcfwbq8isq"]
+
+[ext_resource type="Script" path="res://character_controller.gd" id="1_swc7y"]
+[ext_resource type="Texture2D" uid="uid://bqwhhld25r7na" path="res://Textures/test_character.png" id="2_vbpj6"]
+[ext_resource type="Script" path="res://FireRay.cs" id="3_3r0v4"]
+[ext_resource type="Shader" path="res://solid_color.gdshader" id="4_vu31t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bjohw"]
+
+[sub_resource type="Shader" id="Shader_uoerc"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.3.stable.mono's CanvasItemMaterial.
+
+shader_type canvas_item;
+render_mode blend_mix;
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ywas2"]
+shader = SubResource("Shader_uoerc")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dc25x"]
+shader = ExtResource("4_vu31t")
+shader_parameter/color = Vector4(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fcvgv"]
+shader = ExtResource("4_vu31t")
+shader_parameter/color = Vector4(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l3vcf"]
+shader = ExtResource("4_vu31t")
+shader_parameter/color = Vector4(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jqcbi"]
+shader = ExtResource("4_vu31t")
+shader_parameter/color = Vector4(1, 1, 1, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u5v5t"]
+shader = ExtResource("4_vu31t")
+shader_parameter/color = Vector4(1, 1, 1, 1)
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+position = Vector2(109, 276)
+script = ExtResource("1_swc7y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(0.31, 0.775)
+shape = SubResource("RectangleShape2D_bjohw")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+material = SubResource("ShaderMaterial_ywas2")
+scale = Vector2(0.415, 1)
+texture = ExtResource("2_vbpj6")
+
+[node name="Laser caster" type="Node2D" parent="." node_paths=PackedStringArray("seg1", "seg2", "seg3", "seg4", "seg5")]
+position = Vector2(-109, -276)
+script = ExtResource("3_3r0v4")
+seg1 = NodePath("../LineSegment1")
+seg2 = NodePath("../LineSegment2")
+seg3 = NodePath("../LineSegment3")
+seg4 = NodePath("../LineSegment4")
+seg5 = NodePath("../LineSegment5")
+snappingEnabled = false
+
+[node name="LineSegment1" type="Line2D" parent="."]
+material = SubResource("ShaderMaterial_dc25x")
+position = Vector2(-109, -276)
+width = 1.0
+
+[node name="LineSegment2" type="Line2D" parent="."]
+material = SubResource("ShaderMaterial_fcvgv")
+position = Vector2(-109, -276)
+width = 1.0
+
+[node name="LineSegment3" type="Line2D" parent="."]
+material = SubResource("ShaderMaterial_l3vcf")
+position = Vector2(-109, -276)
+width = 1.0
+
+[node name="LineSegment4" type="Line2D" parent="."]
+material = SubResource("ShaderMaterial_jqcbi")
+position = Vector2(-109, -276)
+width = 1.0
+
+[node name="LineSegment5" type="Line2D" parent="."]
+material = SubResource("ShaderMaterial_u5v5t")
+position = Vector2(-109, -276)
+points = PackedVector2Array(688, 644)
+width = 1.0
